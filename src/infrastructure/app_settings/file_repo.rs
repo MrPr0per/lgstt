@@ -44,11 +44,4 @@ impl RepoOfAppSettings for FileRepoOfAppSettings {
             .with_context(|| format!("failed to parse: {}", content))?;
         Ok(Some(settings))
     }
-
-    fn delete(&self) -> anyhow::Result<()> {
-        if self.path_to_settings.exists() {
-            std::fs::remove_file(&self.path_to_settings).context("failed to remove file")?;
-        }
-        Ok(())
-    }
 }

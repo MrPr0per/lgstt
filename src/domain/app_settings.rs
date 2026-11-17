@@ -15,5 +15,4 @@ pub(crate) trait RepoOfAppSettings {
     /// Возвращает `None`, если файл не найден - это нормальная ситуация,
     /// когда пользователь ещё не настроил приложение.
     fn load(&self) -> anyhow::Result<Option<AppSettings>>;
-    fn delete(&self) -> anyhow::Result<()>;
 }
