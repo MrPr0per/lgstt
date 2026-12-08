@@ -9,15 +9,16 @@ pub(crate) struct FileRepoOfAppSettings {
 impl FileRepoOfAppSettings {
     pub(crate) fn new() -> Self {
         Self {
-            path_to_settings: Self::default_path(),
+            path_to_settings: config_dir().join("app_settings.json"),
         }
     }
+}
 
-    fn default_path() -> PathBuf {
-        let proj_dirs = ProjectDirs::from("", "", env!("CARGO_PKG_NAME"))
-            .expect("Cannot determine config directory");
-        proj_dirs.config_dir().join("app_settings.json")
-    }
+pub(crate) fn config_dir() -> PathBuf {
+    ProjectDirs::from("", "", env!("CARGO_PKG_NAME"))
+        .expect("Cannot determine config directory")
+        .config_dir()
+        .to_path_buf()
 }
 
 impl RepoOfAppSettings for FileRepoOfAppSettings {

@@ -1,4 +1,5 @@
 pub(crate) mod cli;
+pub(crate) mod exercise_table;
 pub(crate) mod plots;
 pub(crate) mod settings_initializer;
 
